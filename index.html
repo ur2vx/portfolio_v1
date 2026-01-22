@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="https://i.postimg.cc/bJjxCLPD/2025-08-07-011947.png" type="image/png">
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+    }
+    .nav-button:hover,
+    .lang-toggle:hover,
+    .project-btn:hover {
+      color: #2dd4bf;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .footer-text {
+      color: #164e4a; /* тёмно-бирюзовый */
+    }
+  </style>
+</head>
+<body class="bg-black text-white flex flex-col min-h-screen">
+  
+<!-- Header -->
+  <header class="bg-gray-800 p-2 flex justify-between items-center">
+  <div class="flex items-center space-x-2">
+    <img src="https://i.postimg.cc/bJjxCLPD/2025-08-07-011947.png" alt="logo" class="rounded-full w-10 h-10" />
+  </div>
+  <nav class="flex items-center space-x-6 text-white text-sm">
+    <button class="nav-button" data-ru="Главная" data-en="Home" onclick="showTab('home')">Главная</button>
+    <button class="nav-button" data-ru="Проекты" data-en="Projects" onclick="showTab('projects')">Проекты</button>
+    <button class="nav-button" data-ru="Обо мне" data-en="About" onclick="showTab('about')">Обо мне</button>
+    <button class="nav-button" data-ru="Контакты" data-en="Contacts" onclick="showTab('contacts')">Контакты</button>
+    <button class="lang-toggle" onclick="toggleLang()">RU | ENG</button>
+  </nav>
+</header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+
+   <!-- Home -->
+<section id="home" class="relative flex justify-center items-center bg-black h-[calc(100vh-100px)]">
+  <img src="https://i.postimg.cc/76DyXbP5/4464d71d-cf33-4a85-9639-afcdd7b6aa64-9.jpg" 
+       alt="main-bg" 
+       class="max-w-full max-h-full object-contain" />
+  <div class="absolute top-6 left-6 bg-black bg-opacity-50 p-4 rounded-xl">
+    <p class="text-3xl md:text-4xl font-bold text-white" 
+       data-ru="Всем привет, я начинающий программист" 
+       data-en="Hi everyone, I'm a beginner programmer">
+      Всем привет, я начинающий программист
+    </p>
+  </div>
+</section>
+
+
+   <!-- Projects -->
+<section id="projects" class="hidden p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+  <div class="card bg-gray-900 p-4 rounded-xl transition transform cursor-pointer" onclick="openModal(1)">
+    <img src="https://i.postimg.cc/zGMnrjwm/2025-08-08-213746.png" class="rounded" />
+    <h2 class="mt-2 text-xl font-semibold"></h2>
+    <a href="https://ega-cyber.github.io/zelda-gallery/" target="_blank" class="project-btn mt-2 underline text-white" onclick="event.stopPropagation()">перейти →</a>
+  </div>
+  <div class="card bg-gray-900 p-4 rounded-xl transition transform cursor-pointer" onclick="openModal(2)">
+    <img src="https://i.postimg.cc/MKg4ph8t/2025-08-08-205219.png" class="rounded" />
+    <h2 class="mt-2 text-xl font-semibold"></h2>
+    <a href="https://ega-cyber.github.io/candle-shop/" target="_blank" class="project-btn mt-2 underline text-white" onclick="event.stopPropagation()">перейти →</a>
+  </div>
+  <div class="card bg-gray-900 p-4 rounded-xl transition transform cursor-pointer" onclick="openModal(3)">
+    <img src="https://i.postimg.cc/DfcgJR3n/2025-08-09-003157.png" class="rounded" />
+    <h2 class="mt-2 text-xl font-semibold"></h2>
+    <a href="https://ega-cyber.github.io/lavka-roatok/" target="_blank" class="project-btn mt-2 underline text-white" onclick="event.stopPropagation()">перейти →</a>
+  </div>
+  <div class="card bg-gray-900 p-4 rounded-xl transition transform cursor-pointer" onclick="openModal(4)">
+    <img src="https://i.postimg.cc/G2Yncd4F/2025-08-09-012118.png" class="rounded" />
+    <h2 class="mt-2 text-xl font-semibold"></h2>
+    <a href="https://ega-cyber.github.io/mini-igra/" target="_blank" class="project-btn mt-2 underline text-white" onclick="event.stopPropagation()">перейти →</a>
+  </div>
+</section>
+
+
+    <!-- About -->
+    <section id="about" class="hidden p-4 flex flex-col md:flex-row items-center justify-between">
+      <div class="text-left space-y-4 max-w-lg">
+        <p data-ru="Я — начинающий программист, который с энтузиазмом и вниманием к деталям берётся за каждый проект. Несмотря на небольшой опыт, я гарантирую создание качественного и функционального сайта, который будет отвечать вашим задачам и ожиданиям. Также могу помочь с оформлением и дизайном, чтобы ваш проект выглядел современно и привлекательно."
+           data-en="I am a beginner programmer who takes on every project with enthusiasm and attention to detail. Despite my limited experience, I guarantee the creation of a high-quality and functional website that will meet your goals and expectations. I can also help with the design and layout so that your project looks modern and attractive.">
+          Я — начинающий программист, который с энтузиазмом и вниманием к деталям берётся за каждый проект. Несмотря на небольшой опыт, я гарантирую создание качественного и функционального сайта, который будет отвечать вашим задачам и ожиданиям. Также могу помочь с оформлением и дизайном, чтобы ваш проект выглядел современно и привлекательно.
+        </p>
+        <p data-ru="Почта: t12u34f@gmail.com" data-en="Email: t12u34f@gmail.com">Почта: t12u34f@gmail.com</p>
+      </div>
+      <img src="https://i.postimg.cc/kGXsTyP2/2025-08-07-011733.png" alt="about" class="rounded-xl w-64 h-64 object-cover" />
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="hidden p-4 text-center">
+      <p data-ru="Вы можете связятся со мной через почту: t12u34f@gmail.com" data-en="You can contact me via email: t12u34f@gmail.com">
+        Вы можете связятся со мной через почту: t12u34f@gmail.com
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 p-4 text-center">
+    <p class="footer-text text-sm" data-ru="не судите строго" data-en="don't judge harshly">не судите строго</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-6 rounded-xl max-w-4xl w-full flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-6">
+      <img id="modal-img" src="" alt="modal-img" class="rounded-xl w-full md:w-1/2 h-auto" />
+      <div class="flex flex-col space-y-4 w-full">
+        <h2 id="modal-title" class="text-2xl font-bold"></h2>
+        <p id="modal-desc">Подробное описание проекта.</p>
+        <div class="flex space-x-4">
+          <button class="project-btn underline" onclick="window.open('#')">перейти →</button>
+          <button class="underline" onclick="closeModal()">назад</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const tabs = ["home", "projects", "about", "contacts"];
+    let currentLang = "ru";
+
+    function showTab(tabId) {
+      tabs.forEach(tab => {
+        document.getElementById(tab).classList.toggle("hidden", tab !== tabId);
+      });
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "ru" ? "en" : "ru";
+      document.querySelectorAll("[data-ru]").forEach(el => {
+        el.textContent = el.dataset[currentLang];
+      });
+    }
+
+    
+    function closeModal() {
+      document.getElementById("modal").classList.add("hidden");
+    }
+
+    // Init
+    showTab('home');
+  </script>
+</body>
+</html>
